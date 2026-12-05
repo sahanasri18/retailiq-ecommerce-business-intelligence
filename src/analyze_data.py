@@ -39,10 +39,14 @@ def validate_dataset(tables: Mapping[str, pd.DataFrame]) -> list[str]:
     if errors:
         return errors
 
+    for table_name, required in REQUIRED_COLUMNS.items():
+        frame = tables[table_name]
+        null_columns = sorted(column for column in required if frame[column].isna().any())
+        if null_columns:
+            errors.append(f"{table_name} contains null values in: {', '.join(null_columns)}")
+
     for table_name, key in PRIMARY_KEYS.items():
         frame = tables[table_name]
-        if frame[key].isna().any():
-            errors.append(f"{table_name}.{key} contains null values")
         if frame[key].duplicated().any():
             errors.append(f"{table_name}.{key} contains duplicate values")
 
@@ -71,6 +75,10 @@ def validate_dataset(tables: Mapping[str, pd.DataFrame]) -> list[str]:
         expected_lines = (items["quantity"] * items["unit_price"]).round(2)
         if not expected_lines.eq(items["line_total"].round(2)).all():
             errors.append("order_items.line_total does not match quantity multiplied by unit_price")
+
+    orders_without_items = set(orders["order_id"]) - set(items["order_id"])
+    if orders_without_items:
+        errors.append("Some orders do not contain any order items")
 
     item_totals = items.groupby("order_id")["line_total"].sum()
     order_totals = orders.set_index("order_id")["order_total"]
