@@ -21,10 +21,11 @@
 - [ ] Run tests and verify generated reports
 
 ## Phase 4 – Dashboard
-- [ ] Build date, category and location filters
-- [ ] Add sales, order, customer and product views
-- [ ] Display KPI definitions and dataset caveats
-- [ ] Keep the dashboard usable on a standard laptop
+- [x] Build date, category and location filters
+- [x] Add revenue, order, customer, city and product views
+- [x] Display KPI definitions and synthetic-data caveats
+- [x] Design for a standard laptop and small dataset
+- [ ] Run the dashboard and verify all filters and charts
 
 ## Phase 5 – Final review
 - [ ] Run tests and verify setup from a clean environment
