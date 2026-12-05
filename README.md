@@ -14,7 +14,7 @@ RetailIQ is an end-to-end e-commerce business intelligence project. It uses SQL 
 - Database: MySQL 8
 - Analysis: Python 3.11, Pandas and NumPy
 - Dashboard: Streamlit and Plotly
-- Testing: pytest
+- Testing: pytest and Streamlit AppTest
 - Automation: GitHub Actions
 
 The project uses reproducible synthetic data. No paid APIs or private customer data are required.
@@ -22,11 +22,11 @@ The project uses reproducible synthetic data. No paid APIs or private customer d
 ## Project phases
 | Phase | Scope | Status |
 |---|---|---|
-| 1 | Project foundation and synthetic data generator | Implemented; execution verification pending |
+| 1 | Project foundation and synthetic data generator | Implemented and CI-verified |
 | 2 | MySQL schema and SQL business analysis | Files added; MySQL execution pending |
-| 3 | Python validation, KPIs and analysis summaries | Implemented; test execution pending |
-| 4 | Interactive BI dashboard | Implemented; runtime verification pending |
-| 5 | Final testing, screenshots and portfolio review | Pending |
+| 3 | Python validation, KPIs and analysis summaries | Implemented and CI-verified |
+| 4 | Interactive BI dashboard | Implemented; automated startup smoke test passed |
+| 5 | Final testing, screenshots and portfolio review | In progress |
 
 ## Quick start
 
@@ -44,6 +44,13 @@ To run automated tests:
 ```bash
 python -m pytest -q
 ```
+
+## Verified CI run
+GitHub Actions successfully generated the sample data, passed the data validation pipeline, created analysis reports and completed the automated test suite. The latest verified run passed **16 tests**.
+
+[View the GitHub Actions run](https://github.com/sahanasri18/retailiq-ecommerce-business-intelligence/actions/runs/47529658926)
+
+The dashboard also passed an automated Streamlit startup smoke test. A browser-based visual review and MySQL query execution are still pending.
 
 ## Dashboard filters and insights
 - Filter by order date, order status, product category and customer state.
