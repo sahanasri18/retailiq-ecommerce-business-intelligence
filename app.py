@@ -11,7 +11,7 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-from src.analyze_data import DATA_DIR, calculate_kpis, load_tables, validate_dataset  # noqa: E402
+from src.analyze_data import DATA_DIR, load_tables, validate_dataset  # noqa: E402
 
 st.set_page_config(page_title="RetailIQ | Business Intelligence", page_icon="📊", layout="wide")
 
@@ -86,9 +86,10 @@ category_product_ids = set(products.loc[
 matching_item_orders = set(items.loc[
     items["product_id"].isin(category_product_ids), "order_id"
 ])
-filtered_orders = filtered_orders.loc[filtered_orders["order_id"].isin(matching_item_orders)]
+filtered_orders = filtered_orders.loc[
+    filtered_orders["order_id"].isin(matching_item_orders)
+]
 
-filtered_ids = set(filtered_orders["order_id"])
 delivered = filtered_orders.loc[filtered_orders["order_status"].eq("Delivered")]
 delivered_ids = set(delivered["order_id"])
 delivered_items = items.loc[
@@ -97,7 +98,8 @@ delivered_items = items.loc[
 
 total_orders = len(filtered_orders)
 completed_orders = len(delivered)
-revenue = float(delivered["order_total"].sum())
+# Revenue follows the selected category filter at order-line level, not whole-order level.
+revenue = float(delivered_items["line_total"].sum())
 aov = revenue / completed_orders if completed_orders else 0.0
 cancelled = int(filtered_orders["order_status"].eq("Cancelled").sum())
 cancel_rate = cancelled / total_orders * 100 if total_orders else 0.0
@@ -111,9 +113,9 @@ st.caption(
 )
 
 k1, k2, k3, k4 = st.columns(4)
-k1.metric("Completed revenue", money(revenue))
+k1.metric("Selected-category revenue", money(revenue))
 k2.metric("Completed orders", f"{completed_orders:,}")
-k3.metric("Average order value", money(aov))
+k3.metric("Revenue per completed order", money(aov))
 k4.metric("Cancellation rate", f"{cancel_rate:.1f}%")
 
 k5, k6, k7 = st.columns(3)
@@ -126,13 +128,16 @@ left, right = st.columns(2)
 
 with left:
     st.subheader("Revenue over time")
-    if delivered.empty:
-        st.info("No delivered orders match these filters.")
+    if delivered_items.empty:
+        st.info("No delivered order items match these filters.")
     else:
-        monthly = delivered.assign(
-            month=delivered["order_date"].dt.to_period("M").astype(str)
-        ).groupby("month", as_index=False)["order_total"].sum()
-        monthly = monthly.rename(columns={"order_total": "Revenue"})
+        monthly = delivered_items.merge(
+            delivered[["order_id", "order_date"]], on="order_id", how="left"
+        )
+        monthly = monthly.assign(
+            month=monthly["order_date"].dt.to_period("M").astype(str)
+        ).groupby("month", as_index=False)["line_total"].sum()
+        monthly = monthly.rename(columns={"line_total": "Revenue"})
         fig = px.line(monthly, x="month", y="Revenue", markers=True,
                       labels={"month": "Month"}, title=None)
         fig.update_layout(margin=dict(l=10, r=10, t=20, b=10))
@@ -196,10 +201,11 @@ else:
 
 with st.expander("How to read these metrics"):
     st.markdown(
-        "- **Completed revenue:** Total value of Delivered orders only.\n"
-        "- **Average order value:** Completed revenue divided by Delivered orders.\n"
+        "- **Selected-category revenue:** Sum of delivered order-item line totals in the selected categories.\n"
+        "- **Revenue per completed order:** Selected-category revenue divided by delivered orders containing a selected category.\n"
         "- **Cancellation rate:** Cancelled orders divided by all orders in the filtered selection.\n"
-        "- **Units sold:** Quantities from Delivered orders, limited to selected categories.\n\n"
+        "- **Units sold:** Quantities from delivered order items in the selected categories.\n"
+        "- City revenue uses full order totals for delivered orders in the filtered selection.\n\n"
         "This project uses generated sample data. Results are for demonstration and are not real business performance."
     )
 
