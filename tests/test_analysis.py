@@ -30,6 +30,23 @@ def test_unknown_customer_reference_is_reported(tables):
     assert any("unknown customer references" in error for error in errors)
 
 
+def test_null_required_field_is_reported(tables):
+    broken = {name: frame.copy() for name, frame in tables.items()}
+    broken["customers"].loc[0, "city"] = None
+    errors = validate_dataset(broken)
+    assert any("customers contains null values in: city" in error for error in errors)
+
+
+def test_order_without_items_is_reported(tables):
+    broken = {name: frame.copy() for name, frame in tables.items()}
+    order_id = broken["orders"].loc[0, "order_id"]
+    broken["order_items"] = broken["order_items"].loc[
+        broken["order_items"]["order_id"] != order_id
+    ]
+    errors = validate_dataset(broken)
+    assert any("do not contain any order items" in error for error in errors)
+
+
 def test_duplicate_primary_key_is_reported(tables):
     broken = {name: frame.copy() for name, frame in tables.items()}
     broken["products"].loc[1, "product_id"] = broken["products"].loc[0, "product_id"]
