@@ -5,7 +5,7 @@
 - [x] Define KPI formulas and dataset limitations
 - [x] Create repository structure and dependency list
 - [x] Add reproducible sample-data generator
-- [ ] Run generator and verify generated tables and relationships
+- [x] Run generator and verify generated tables and relationships in CI
 
 ## Phase 2 – SQL analytics
 - [x] Create normalized MySQL tables and constraints
@@ -18,17 +18,19 @@
 - [x] Add null, duplicate, key-integrity and value checks
 - [x] Calculate KPIs and exploratory summaries
 - [x] Add automated tests
-- [ ] Run tests and verify generated reports
+- [x] Run data generation, analysis and tests successfully in GitHub Actions
 
 ## Phase 4 – Dashboard
 - [x] Build date, category and location filters
 - [x] Add revenue, order, customer, city and product views
 - [x] Display KPI definitions and synthetic-data caveats
 - [x] Design for a standard laptop and small dataset
-- [ ] Run the dashboard and verify all filters and charts
+- [x] Verify dashboard startup with a Streamlit AppTest smoke test
+- [ ] Manually review dashboard appearance in a browser and capture screenshots
 
 ## Phase 5 – Final review
-- [ ] Run tests and verify setup from a clean environment
+- [x] Run tests and verify setup from a clean GitHub Actions environment
+- [ ] Execute and verify SQL against MySQL 8
 - [ ] Add screenshots and example insights
-- [ ] Improve documentation and portfolio description
+- [ ] Complete final documentation and portfolio review
 - [ ] Review for secrets, generated files and unsupported claims
