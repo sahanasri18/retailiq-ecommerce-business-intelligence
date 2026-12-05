@@ -1,51 +1,73 @@
 # RetailIQ – E-Commerce Business Intelligence System
 
-RetailIQ is an end-to-end business intelligence project that turns e-commerce transaction data into decision-ready insights. It demonstrates practical SQL, Python, data cleaning, KPI design and dashboard development.
+RetailIQ is an end-to-end e-commerce business intelligence project. It uses SQL and Python to validate transaction data, calculate business KPIs and present interactive dashboard insights.
 
 ## Business questions
-- How are revenue and order volume changing over time?
-- Which products and categories contribute the most revenue?
+- How does revenue change over time?
+- Which products and categories contribute the most sales?
 - What is the average order value?
-- Which customers generate the most value?
-- Which cities contribute the most sales?
-- How do cancellations affect performance?
+- Which cities contribute the most revenue?
+- How do cancellations affect order performance?
+- How many units are sold across product categories?
 
 ## Technology
 - Database: MySQL 8
-- Analysis: Python 3.11 and Pandas
-- Visualisation: Plotly and Streamlit
+- Analysis: Python 3.11, Pandas and NumPy
+- Dashboard: Streamlit and Plotly
 - Testing: pytest
+- Automation: GitHub Actions
 
 The project uses reproducible synthetic data. No paid APIs or private customer data are required.
 
 ## Project phases
 | Phase | Scope | Status |
 |---|---|---|
-| 1 | Project foundation, data model and sample data | In progress |
-| 2 | MySQL schema and SQL business analysis | Planned |
-| 3 | Python data validation and exploratory analysis | Planned |
-| 4 | Interactive BI dashboard | Planned |
-| 5 | Tests, documentation and final review | Planned |
+| 1 | Project foundation and synthetic data generator | Implemented; execution verification pending |
+| 2 | MySQL schema and SQL business analysis | Files added; MySQL execution pending |
+| 3 | Python validation, KPIs and analysis summaries | Implemented; test execution pending |
+| 4 | Interactive BI dashboard | Implemented; runtime verification pending |
+| 5 | Final testing, screenshots and portfolio review | Pending |
 
 ## Quick start
-    python -m venv .venv
-    # Windows: .venv\Scripts\activate
-    # macOS/Linux: source .venv/bin/activate
-    pip install -r requirements.txt
-    python src/generate_data.py
 
-Generated CSV files are written to data/generated/.
+```bash
+pip install -r requirements.txt
+python src/generate_data.py
+python src/analyze_data.py
+streamlit run app.py
+```
+
+The dashboard runs locally in your browser. It is designed to use a small synthetic dataset and does not require a GPU.
+
+To run automated tests:
+
+```bash
+python -m pytest -q
+```
+
+## Dashboard filters and insights
+- Filter by order date, order status, product category and customer state.
+- Review revenue trends, category performance, top products and city revenue.
+- Track completed revenue, completed orders, revenue per completed order, cancellation rate and units sold.
+- Review KPI definitions and data limitations inside the dashboard.
 
 ## Repository structure
-    data/                 Dataset instructions and generated CSV output
-    docs/                 Business requirements and project plan
-    sql/                  MySQL schema and analysis queries (Phase 2)
-    src/                  Data generation and analysis code
-    tests/                Automated tests
-    requirements.txt      Python dependencies
+```
+app.py                  Streamlit dashboard
+data/                   Dataset instructions and generated CSV output
+docs/                   Requirements, plan, data dictionary and dashboard guide
+sql/                    MySQL schema and analysis queries
+src/                    Data generation and analysis pipeline
+tests/                  Automated tests
+requirements.txt        Python dependencies
+```
 
-## Data and privacy
-The initial dataset is synthetic. It contains no real customer information. Metrics produced from it are demonstration results only and must not be presented as actual company performance.
+## Data and metric definitions
+Only Delivered orders count toward completed sales. Dashboard category revenue is calculated from matching order-item lines; city revenue uses full order totals for delivered orders in the filtered selection. All records are synthetic, so results are for demonstration and must not be presented as actual company performance.
 
-## Current status
-Phase 1 establishes the business scope, project structure and reproducible data-generation process. Later phases add the database layer, tested analysis and dashboard.
+## Documentation
+- [Business requirements](docs/BUSINESS_REQUIREMENTS.md)
+- [Implementation plan](docs/PROJECT_PLAN.md)
+- [Data dictionary](docs/DATA_DICTIONARY.md)
+- [SQL guide](sql/README.md)
+- [Dashboard guide](docs/DASHBOARD_GUIDE.md)
