@@ -11,7 +11,8 @@
 - [x] Create normalized MySQL tables and constraints
 - [x] Add CSV loading instructions
 - [x] Write KPI, time-series, product, category and customer queries
-- [ ] Execute schema and queries on MySQL 8 and validate outputs
+- [x] Execute schema and load generated CSVs on MySQL 8 in GitHub Actions
+- [x] Execute and validate all 11 SQL analysis queries against MySQL 8
 
 ## Phase 3 – Python analysis
 - [x] Add Pandas CSV loading and data validation
@@ -30,7 +31,7 @@
 
 ## Phase 5 – Final review
 - [x] Run tests and verify setup from a clean GitHub Actions environment
-- [ ] Execute and verify SQL against MySQL 8
+- [x] Execute and verify SQL against MySQL 8
 - [ ] Add screenshots and example insights
 - [ ] Complete final documentation and portfolio review
 - [ ] Review for secrets, generated files and unsupported claims
