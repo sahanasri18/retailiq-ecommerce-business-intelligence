@@ -23,10 +23,10 @@ The project uses reproducible synthetic data. No paid APIs or private customer d
 | Phase | Scope | Status |
 |---|---|---|
 | 1 | Project foundation and synthetic data generator | Implemented and CI-verified |
-| 2 | MySQL schema and SQL business analysis | Files added; MySQL execution pending |
+| 2 | MySQL schema and SQL business analysis | Implemented and MySQL 8 integration-verified |
 | 3 | Python validation, KPIs and analysis summaries | Implemented and CI-verified |
 | 4 | Interactive BI dashboard | Implemented; automated startup smoke test passed |
-| 5 | Final testing, screenshots and portfolio review | In progress |
+| 5 | Final testing and portfolio review | In progress; visual screenshots and final review remain |
 
 ## Quick start
 
@@ -45,12 +45,22 @@ To run automated tests:
 python -m pytest -q
 ```
 
+## Database integration validation
+
+The GitHub Actions workflow starts a MySQL 8 service, creates the schema, loads all six generated CSV tables and executes all 11 SQL analytics queries:
+
+```bash
+python scripts/validate_sql.py
+```
+
+The script expects a reachable MySQL 8 database. Configure `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_USER`, `MYSQL_PASSWORD` and `MYSQL_DATABASE` if your local settings differ. GitHub Actions supplies these automatically.
+
 ## Verified CI run
-GitHub Actions successfully generated the sample data, passed the data validation pipeline, created analysis reports and completed the automated test suite. The latest verified run passed **16 tests**.
+The latest MySQL-enabled GitHub Actions run completed successfully. It generated the sample data, loaded it into MySQL 8, executed all 11 SQL analytics queries, validated the data, generated analysis reports and passed the automated test suite.
 
-[View the GitHub Actions run](https://github.com/sahanasri18/retailiq-ecommerce-business-intelligence/actions/runs/47529658926)
+[View the successful MySQL 8 and test run](https://github.com/sahanasri18/retailiq-ecommerce-business-intelligence/actions/runs/47859166907)
 
-The dashboard also passed an automated Streamlit startup smoke test. A browser-based visual review and MySQL query execution are still pending.
+An earlier verified run passed **16 automated tests**, including the Streamlit startup smoke test. Browser-based visual review and screenshot capture remain pending.
 
 ## Dashboard filters and insights
 - Filter by order date, order status, product category and customer state.
@@ -64,6 +74,7 @@ app.py                  Streamlit dashboard
 data/                   Dataset instructions and generated CSV output
 docs/                   Requirements, plan, data dictionary and dashboard guide
 sql/                    MySQL schema and analysis queries
+scripts/                MySQL integration validation
 src/                    Data generation and analysis pipeline
 tests/                  Automated tests
 requirements.txt        Python dependencies
