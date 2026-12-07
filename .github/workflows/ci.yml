@@ -45,3 +45,14 @@ jobs:
         run: python src/analyze_data.py
       - name: Run automated tests
         run: python -m pytest -q
+      - name: Install browser screenshot tools
+        run: python -m pip install playwright && python -m playwright install --with-deps chromium
+      - name: Capture dashboard screenshot
+        run: python scripts/capture_dashboard.py
+      - name: Upload dashboard screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: retailiq-dashboard-screenshot
+          path: artifacts/retailiq-dashboard.png
+          if-no-files-found: error
+          retention-days: 30
