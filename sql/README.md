@@ -20,7 +20,7 @@ Primary keys, foreign keys, indexes and basic CHECK constraints protect data qua
 
 ## Load the generated CSV data
 
-First generate the files using the Python instructions in the root README. Then import the CSV files in this order so referenced records already exist:
+For manual loading, first generate the files using the Python instructions in the root README. Import the CSV files in this order so referenced records already exist:
 
 1. customers.csv
 2. products.csv
@@ -33,7 +33,23 @@ In MySQL Workbench, use **Table Data Import Wizard** for each CSV and select the
 
 For command-line imports, MySQL must allow LOCAL INFILE and the client must enable it. The exact file path depends on where you cloned the repository. Avoid enabling server-wide file import settings just for this project.
 
-## Run the analysis
+## Automated integration validation
+
+The project includes a repeatable integration script:
+
+    python scripts/validate_sql.py
+
+It connects to the configured MySQL database, applies the schema, loads all six generated CSV files using the project's explicit column mappings, and executes all 11 analysis queries. Set these environment variables if your local connection differs from the defaults:
+
+- MYSQL_HOST
+- MYSQL_PORT
+- MYSQL_USER
+- MYSQL_PASSWORD
+- MYSQL_DATABASE
+
+GitHub Actions runs this script against a MySQL 8 service on every push and pull request to main. The latest verified run passed the MySQL integration step.
+
+## Run the analysis manually
 
 Open analysis_queries.sql in MySQL Workbench and execute the statements. It includes:
 - Executive KPIs and cancellation rate
